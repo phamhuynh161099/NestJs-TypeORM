@@ -8,6 +8,8 @@ import { UserModule } from './user/user.module';
 import { User } from './user/entities/user.entity';
 import { JwtModule } from '@nestjs/jwt';
 import { Permission } from './user/entities/permission.entity';
+import { Role } from './user/entities/role.entity';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [StockModule,
@@ -20,7 +22,7 @@ import { Permission } from './user/entities/permission.entity';
       database: 'stock_nest',
       synchronize: true,
       logging: true,
-      entities: [Stock, User, Permission],
+      entities: [Stock, User, Permission,Role],
       subscribers: [],
       poolSize: 10,
       connectorPackage: "mysql2"
@@ -30,7 +32,8 @@ import { Permission } from './user/entities/permission.entity';
       secret: 'stock-secret',
       signOptions: { expiresIn: '1h' },
     }),
-    UserModule
+    UserModule,
+    AdminModule
   ],
   controllers: [AppController],
   providers: [AppService],

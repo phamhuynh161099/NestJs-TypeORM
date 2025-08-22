@@ -73,9 +73,9 @@ export class UserService {
   async getPermissionByUserName(userName: string): Promise<User> {
     const user = await this.usersRepository.findOne({
       where: { username: userName },
-      relations: {
-        permissions: true
-      }
+      // relations: {
+      //   permissions: true
+      // }
     });
 
     if (!user) {

@@ -1,5 +1,6 @@
 import { Column, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Permission } from "./permission.entity";
+import { Role } from "./role.entity";
 
 @Entity({
     name: "jwt_user"
@@ -39,9 +40,15 @@ export class User {
     })
     updateAt: Date;
 
-    @ManyToMany(() => Permission)
+    // @ManyToMany(() => Permission)
+    // @JoinTable({
+    //     name: "jwt_user_permission"
+    // })
+    // permissions: Permission[];
+
+    @ManyToMany(() => Role)
     @JoinTable({
-        name: "jwt_user_permission"
+        name: "jwt_user_role"
     })
-    permissions: Permission[];
+    roles: Role[];
 }
