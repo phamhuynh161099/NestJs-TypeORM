@@ -6,8 +6,10 @@ import { UserService } from './user.service';
 import { LoginUserVo } from './vo/login-user.vo';
 import { LoginGuard } from 'src/login.guard';
 import { PermissionGuard } from './permission.guard';
+import { PermitAll } from 'src/commom/custom-decorator';
 
 @Controller('user')
+@PermitAll()
 export class UserController {
   constructor(private readonly userService: UserService) { }
 

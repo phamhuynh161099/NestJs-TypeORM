@@ -10,6 +10,9 @@ import { JwtModule } from '@nestjs/jwt';
 import { Permission } from './user/entities/permission.entity';
 import { Role } from './user/entities/role.entity';
 import { AdminModule } from './admin/admin.module';
+import { LoginGuard } from './login.guard';
+import { PermissionRbacGuard } from './user/permission-rbac.guard';
+import { APP_GUARD } from '@nestjs/core';
 
 @Module({
   imports: [StockModule,
@@ -22,7 +25,7 @@ import { AdminModule } from './admin/admin.module';
       database: 'stock_nest',
       synchronize: true,
       logging: true,
-      entities: [Stock, User, Permission,Role],
+      entities: [Stock, User, Permission, Role],
       subscribers: [],
       poolSize: 10,
       connectorPackage: "mysql2"
@@ -36,6 +39,15 @@ import { AdminModule } from './admin/admin.module';
     AdminModule
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService,
+    {
+      provide: APP_GUARD,
+      useClass: LoginGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: PermissionRbacGuard,
+    },
+  ],
 })
 export class AppModule { }

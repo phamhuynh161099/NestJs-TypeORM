@@ -14,6 +14,7 @@ export class PermissionGuard implements CanActivate {
     context: ExecutionContext,
   ): Promise<boolean> {
 
+    console.log('permision guard')
     const request = context.switchToHttp().getRequest();
     const userContext = request.user;
 

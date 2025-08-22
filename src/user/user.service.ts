@@ -9,6 +9,7 @@ import { createHash } from 'crypto';
 import { LoginUserDto } from './dto/login-user.dto';
 import { LoginUserVo } from './vo/login-user.vo';
 import { JwtService } from '@nestjs/jwt';
+import { Role } from './entities/role.entity';
 
 function md5(string) {
   const hash = createHash('md5');
@@ -21,7 +22,10 @@ export class UserService {
   constructor(
     @InjectRepository(User)
     private usersRepository: Repository<User>,
-    @Inject(JwtService) private jwtService: JwtService
+    @Inject(JwtService) private jwtService: JwtService,
+
+    @InjectRepository(Role)
+    private roleRepository: Repository<Role>,
 
   ) { }
 
@@ -83,6 +87,20 @@ export class UserService {
     }
 
     return user
+  }
+
+  async getRoleByUserId(userId: number): Promise<Role[]> {
+    const roles = await this.roleRepository.find({
+      where: {
+        id: userId
+      },
+      relations: {
+        permissions: true
+      }
+    })
+
+    return roles
+
   }
 
 }
